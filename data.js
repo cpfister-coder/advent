@@ -517,6 +517,11 @@ const ADVENT_DAYS = [
     quote: 'Després d’una gran nit, no hi ha res millor que aire pur, cafè calent i rialles recordant-ho tot.',
     title: 'Recuperació i fer el vago',
     plan: 'Dia de recuperació, ruta tranqui per Andorra i fer el vago sense remordiments ❄️☕',
+    link: {
+      url: 'https://www.youtube.com/watch?v=PNmMXypKOcE&list=RDPNmMXypKOcE&start_radio=1',
+      label: 'Escoltar la cançó d’avui',
+      sub: 'youtube.com',
+    },
     ps: 'Esmorzar sense presses, cafè calent, comentar la jugada d’ahir i zero obligacions.',
     tag: '20 de desembre',
     actionLabel: 'Confirmar pla',
