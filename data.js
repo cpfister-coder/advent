@@ -522,6 +522,10 @@ const ADVENT_DAYS = [
       label: 'Escoltar la cançó d’avui',
       sub: 'youtube.com',
     },
+    extra: {
+      label: '📸 Repte del dia · Instagram',
+      text: 'Penja una foto d’ahir a Instagram: la més random que defineixi la nit!',
+    },
     ps: 'Esmorzar sense presses, cafè calent, comentar la jugada d’ahir i zero obligacions.',
     tag: '20 de desembre',
     actionLabel: 'Confirmar pla',
