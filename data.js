@@ -537,6 +537,11 @@ const ADVENT_DAYS = [
     quote: 'Avui comença oficialment l’hivern, i a partir de demà els dies ja tornen a allargar-se.',
     title: 'Solstici & brunch',
     plan: 'Val per un bon brunch o unes torrades d’alvocat per celebrar el solstici i posar-nos al dia.',
+    link: {
+      url: 'https://www.youtube.com/watch?v=E8gmARGvPlI',
+      label: 'Escoltar la cançó d’avui',
+      sub: 'youtube.com',
+    },
     extra: {
       label: '🎙️ Mini-repte ràpid',
       text: 'Envia’m una nota de veu de 30 segons amb el teu top 3 moments del cap de setmana a Andorra.',
