@@ -98,12 +98,26 @@
     modalStampNum: document.getElementById('modal-stamp-num'),
     modalArtImg: document.getElementById('modal-art-img'),
     modalQuote: document.getElementById('modal-quote'),
+    modalRule: document.getElementById('modal-rule'),
     modalNoteSlip: document.getElementById('modal-note-slip'),
+    modalSlipMeta: document.getElementById('modal-slip-meta'),
     modalWashi: document.getElementById('modal-washi'),
     modalCategory: document.getElementById('modal-category'),
     modalTag: document.getElementById('modal-tag'),
     modalTitle: document.getElementById('modal-title'),
     modalPlan: document.getElementById('modal-plan'),
+    modalSongLink: document.getElementById('modal-song-link'),
+    modalSongLabel: document.getElementById('modal-song-label'),
+    modalSongSub: document.getElementById('modal-song-sub'),
+    modalExtra: document.getElementById('modal-extra'),
+    modalExtraLabel: document.getElementById('modal-extra-label'),
+    modalExtraText: document.getElementById('modal-extra-text'),
+    modalClue: document.getElementById('modal-clue'),
+    modalClueToggle: document.getElementById('modal-clue-toggle'),
+    modalClueBtnLabel: document.getElementById('modal-clue-btn-label'),
+    modalClueBody: document.getElementById('modal-clue-body'),
+    modalClueTitle: document.getElementById('modal-clue-title'),
+    modalClueText: document.getElementById('modal-clue-text'),
     modalPs: document.getElementById('modal-ps'),
     modalWaxSeal: document.getElementById('modal-wax-seal'),
     modalWaxText: document.getElementById('modal-wax-text'),
@@ -403,6 +417,7 @@
 
     const isSpecial = Boolean(entry.featured || entry.finale);
     const isForestFeatured = Boolean(entry.featured && entry.finish === 'forest');
+    const isMinimal = Boolean(entry.minimal);
 
     dom.dayStage.className = 'postcard-stage';
     if (isSpecial) dom.dayStage.classList.add('is-featured');
@@ -411,6 +426,7 @@
     dom.dayCard.className = `postcard postcard--${entry.finish}`;
     if (isSpecial) dom.dayCard.classList.add('postcard--featured');
     if (isForestFeatured) dom.dayCard.classList.add('postcard--forest-featured');
+    if (isMinimal) dom.dayCard.classList.add('postcard--minimal');
 
     // Subtle organic handmade angle per card & taped slip
     const tilt = typeof entry.tilt === 'number' ? entry.tilt : 0;
@@ -418,7 +434,8 @@
     dom.modalNoteSlip.style.setProperty('--slip-tilt', `${(-tilt * 0.85).toFixed(2)}deg`);
 
     dom.modalDayLabel.textContent = `${entry.day} de desembre`;
-    dom.modalGreeting.textContent = entry.greeting;
+    dom.modalGreeting.textContent = entry.greeting || '';
+    dom.modalGreeting.hidden = !entry.greeting;
     dom.modalPostmark.textContent = entry.postmark || 'BARCELONA';
     dom.modalStampNum.textContent = padTwo(entry.day);
 
@@ -428,15 +445,53 @@
     dom.modalArtImg.alt = art.alt;
     dom.modalArtImg.className = `postcard__art ${art.sizeClass}`;
 
-    dom.modalQuote.textContent = `«${entry.quote}»`;
+    dom.modalQuote.textContent = entry.quote ? `«${entry.quote}»` : '';
+    dom.modalQuote.hidden = !entry.quote;
+    dom.modalRule.hidden = !entry.quote;
 
     // Holiday washi tape stripe style
     dom.modalWashi.className = `washi-tape washi-tape--${entry.tape || 'stripe-red'}`;
 
+    dom.modalSlipMeta.hidden = isMinimal;
     dom.modalCategory.textContent = entry.category;
     dom.modalTag.textContent = entry.tag;
     dom.modalTitle.textContent = entry.title;
-    dom.modalPlan.textContent = entry.plan;
+    dom.modalPlan.textContent = entry.plan || '';
+    dom.modalPlan.hidden = !entry.plan;
+
+    // Handcrafted song / external link button (Day 3 BON DIA)
+    if (entry.link) {
+      dom.modalSongLink.href = entry.link.url;
+      dom.modalSongLabel.textContent = entry.link.label;
+      dom.modalSongSub.textContent = entry.link.sub || '';
+      dom.modalSongLink.hidden = false;
+    } else {
+      dom.modalSongLink.href = '#';
+      dom.modalSongLink.hidden = true;
+    }
+
+    // Optional extra mini-challenge or paired voucher (e.g., fotògrafa oficial, spinning)
+    if (entry.extra) {
+      dom.modalExtraLabel.textContent = entry.extra.label;
+      dom.modalExtraText.textContent = entry.extra.text;
+      dom.modalExtra.hidden = false;
+    } else {
+      dom.modalExtra.hidden = true;
+    }
+
+    // Optional interactive secret clue flap (always starts folded so surprises stay hidden until tapped)
+    if (entry.secretClue) {
+      dom.modalClueBtnLabel.textContent = entry.secretClue.buttonLabel;
+      dom.modalClueTitle.textContent = entry.secretClue.title;
+      dom.modalClueText.textContent = entry.secretClue.text;
+      dom.modalClueToggle.hidden = false;
+      dom.modalClueToggle.setAttribute('aria-expanded', 'false');
+      dom.modalClueBody.hidden = true;
+      dom.modalClue.hidden = false;
+    } else {
+      dom.modalClue.hidden = true;
+    }
+
     dom.modalPs.textContent = entry.ps ? `P.D. ${entry.ps}` : '';
     dom.modalPs.hidden = !entry.ps;
 
@@ -533,14 +588,18 @@
     const entry = ADVENT_DAYS.find((d) => d.day === state.activeDay);
     if (!entry) return;
 
-    const lines = [
-      `🎄 Dia ${entry.day} de desembre — ${entry.title}`,
-      `«${entry.quote}»`,
-      '',
-      entry.plan,
-    ];
-    if (entry.ps) lines.push(`P.D. ${entry.ps}`);
-    const shareText = lines.join('\n');
+    let shareText = '';
+    if (entry.minimal && entry.link) {
+      shareText = `${entry.title}\n${entry.link.url}`;
+    } else {
+      const lines = [`🎄 Dia ${entry.day} de desembre — ${entry.title}`];
+      if (entry.quote) lines.push(`«${entry.quote}»`);
+      if (entry.plan) lines.push('', entry.plan);
+      if (entry.link) lines.push(entry.link.url);
+      if (entry.extra) lines.push('', `${entry.extra.label}: ${entry.extra.text}`);
+      if (entry.ps) lines.push('', `P.D. ${entry.ps}`);
+      shareText = lines.join('\n');
+    }
 
     let copied = false;
     if (navigator.clipboard && window.isSecureContext) {
@@ -612,7 +671,7 @@
           <span class="wallet-item__day">${padTwo(entry.day)}</span>
           <span class="wallet-item__info">
             <span class="wallet-item__title">${entry.title}</span>
-            <span class="wallet-item__desc">${entry.plan}</span>
+            <span class="wallet-item__desc">${entry.plan || (entry.link ? `🎵 ${entry.link.label}` : '')}</span>
           </span>
           <span class="wallet-item__pill">${isDone ? `${entry.actionDoneLabel} ✓` : entry.category}</span>
         `;
@@ -924,6 +983,13 @@
     });
     dom.modalRedeemBtn.addEventListener('click', handleToggleRedeem);
     dom.modalCopyBtn.addEventListener('click', handleCopyPlan);
+    dom.modalClueToggle.addEventListener('click', () => {
+      dom.modalClueToggle.hidden = true;
+      dom.modalClueToggle.setAttribute('aria-expanded', 'true');
+      dom.modalClueBody.hidden = false;
+      const rect = dom.modalClueBody.getBoundingClientRect();
+      confetti.burst(rect.left + rect.width / 2, rect.top + 10, 14);
+    });
 
     dom.modalPrevBtn.addEventListener('click', () => {
       if (state.activeDay && state.activeDay > 1 && isDayUnlocked(state.activeDay - 1)) {

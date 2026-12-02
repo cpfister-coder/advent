@@ -1104,7 +1104,7 @@ input:focus-visible {
 .postcard__scroll {
   position: relative;
   z-index: 1;
-  max-height: min(86svh, 770px);
+  max-height: min(90svh, 840px);
   overflow-y: auto;
   padding: clamp(22px, 3.6vw, 30px) clamp(20px, 4vw, 32px) clamp(16px, 2.5vw, 22px);
   scrollbar-width: thin;
@@ -1456,6 +1456,219 @@ input:focus-visible {
   font-weight: 500;
   line-height: 1.22;
   color: var(--ink-sepia);
+}
+
+.note-slip__ps[hidden],
+.note-slip__meta[hidden],
+.note-slip__plan[hidden],
+.postcard__quote[hidden],
+.postcard__greeting[hidden],
+.postcard__rule[hidden] {
+  display: none;
+}
+
+/* Handcrafted minimal postcard (Day 3 — BON DIA + song link) */
+.postcard--minimal .postcard__art-wrap {
+  margin: 10px auto 22px;
+}
+
+.postcard--minimal .note-slip {
+  text-align: center;
+  padding: 28px 24px 30px;
+}
+
+.postcard--minimal .note-slip__title {
+  font-family: var(--font-hand);
+  font-size: clamp(2.4rem, 6vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cranberry-600);
+  margin: 2px 0 18px;
+  transform: rotate(-1deg);
+}
+
+.song-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 11px 18px 11px 12px;
+  border-radius: 7px;
+  background: var(--forest-900);
+  color: var(--cream-50);
+  text-decoration: none;
+  border: 1px solid rgba(200, 162, 82, 0.45);
+  box-shadow: 0 4px 14px rgba(15, 33, 25, 0.18);
+  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.song-link[hidden] {
+  display: none;
+}
+
+.song-link:hover {
+  background: var(--cranberry-600);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 18px rgba(111, 31, 22, 0.24);
+}
+
+.song-link__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(239, 224, 184, 0.2);
+  border: 1px solid rgba(226, 200, 138, 0.55);
+  color: var(--gold-200);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.song-link__icon svg {
+  width: 15px;
+  height: 15px;
+  margin-left: 2px;
+}
+
+.song-link__copy {
+  text-align: left;
+  line-height: 1.2;
+}
+
+.song-link__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cream-50);
+}
+
+.song-link__sub {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--gold-200);
+  opacity: 0.84;
+  margin-top: 2px;
+}
+
+.song-link__arrow {
+  font-size: 15px;
+  color: var(--gold-200);
+  margin-left: 4px;
+}
+
+/* Extra mini-challenge or paired voucher tucked neatly inside the slip */
+.slip-extra {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px dashed rgba(159, 122, 47, 0.4);
+}
+
+.slip-extra[hidden] {
+  display: none;
+}
+
+.slip-extra__label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cranberry-600);
+  margin-bottom: 4px;
+}
+
+.postcard--forest-featured .slip-extra__label {
+  color: var(--forest-700);
+}
+
+.slip-extra__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+/* Interactive tap-to-reveal secret clue flap (Days 4 & 5 car-gift mystery game) */
+.secret-clue {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(159, 54, 38, 0.34);
+}
+
+.secret-clue[hidden] {
+  display: none;
+}
+
+.secret-clue__btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 5px;
+  border: 1.4px dashed rgba(143, 44, 32, 0.55);
+  background: rgba(166, 56, 41, 0.07);
+  color: var(--cranberry-700);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.14s ease;
+}
+
+.secret-clue__btn:hover {
+  background: rgba(166, 56, 41, 0.14);
+  border-color: var(--cranberry-600);
+}
+
+.secret-clue__btn[hidden] {
+  display: none;
+}
+
+.secret-clue__body {
+  padding: 11px 13px;
+  border-radius: 4px;
+  background: rgba(236, 224, 200, 0.55);
+  border: 1px solid rgba(159, 122, 47, 0.38);
+  animation: clueUnfold 0.34s var(--ease-out-expo);
+}
+
+.secret-clue__body[hidden] {
+  display: none;
+}
+
+@keyframes clueUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.secret-clue__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cranberry-600);
+  margin-bottom: 4px;
+}
+
+.secret-clue__text {
+  margin: 0;
+  font-size: 13.8px;
+  line-height: 1.48;
+  font-style: italic;
+  color: var(--ink-primary);
 }
 
 /* Embossed Organic Holiday Wax Seal (stamps down when marked done!) */
