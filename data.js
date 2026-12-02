@@ -113,7 +113,7 @@ const ADVENT_DAYS = [
     title: 'Intercanvi musical',
     plan: 'Envia’m la cançó que tens en bucle aquesta setmana. Prometo escoltar-la i valorar-la de l’1 al 10. La meva cançó en bucle aquesta setmana és aquesta — pots donar la teva valoració:',
     link: {
-      url: 'https://www.youtube.com/watch?v=iIwiAIFzl_8',
+      url: 'https://www.youtube.com/watch?v=jqDEKHwpOJ0&list=RDjqDEKHwpOJ0&start_radio=1',
       label: 'La meva cançó en bucle',
       sub: 'youtube.com',
     },
