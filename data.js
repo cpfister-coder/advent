@@ -89,7 +89,7 @@ const ADVENT_DAYS = [
     category: 'Val sense filtres',
     shortLabel: 'Sense filtres',
     greeting: 'Comencem el desembre…',
-    quote: 'Anem a recuperar els 11 mesos en aquests 24 dies.',
+    quote: 'Anem a recuperar els 11 mesos en aquests 25 dies.',
     title: 'Comodí de la sinceritat 😉',
     plan: 'Val per fer-me una pregunta sense filtres — la que vulguis, per atrevida o indiscreta que sigui — i prometo respondre’t la veritat. Això sí… després jo te’n podré tornar una altra.',
     extra: {
