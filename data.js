@@ -111,7 +111,12 @@ const ADVENT_DAYS = [
     greeting: 'Ep! Una missió ràpida:',
     quote: 'Si el dia comença una mica gris, puja el volum i canvia la banda sonora.',
     title: 'Intercanvi musical',
-    plan: 'Envia’m la cançó que tens en bucle aquesta setmana. Prometo escoltar-la i valorar-la de l’1 al 10.',
+    plan: 'Envia’m la cançó que tens en bucle aquesta setmana. Prometo escoltar-la i valorar-la de l’1 al 10. La meva cançó en bucle aquesta setmana és aquesta — pots donar la teva valoració:',
+    link: {
+      url: 'https://www.youtube.com/watch?v=iIwiAIFzl_8',
+      label: 'La meva cançó en bucle',
+      sub: 'youtube.com',
+    },
     ps: 'Sense fer trampes ni posar-ne una només per quedar bé.',
     tag: '2 minuts',
     actionLabel: 'Segellar com a fet',

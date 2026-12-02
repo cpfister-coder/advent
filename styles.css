@@ -1668,6 +1668,10 @@ input:focus-visible {
   display: none;
 }
 
+.note-slip__plan:not([hidden]) + .song-link {
+  margin-top: 14px;
+}
+
 .song-link:hover {
   background: var(--cranberry-600);
   transform: translateY(-1px);
