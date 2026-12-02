@@ -26,11 +26,11 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162e23'/%3E%3Crect x='7' y='7' width='50' height='50' rx='11' fill='none' stroke='%23c8a252' stroke-width='2' stroke-opacity='0.65'/%3E%3Cpath d='M32 14c1.6 10.2 7.8 16.4 18 18-10.2 1.6-16.4 7.8-18 18-1.6-10.2-7.8-16.4-18-18 10.2-1.6 16.4-7.8 18-18Z' fill='%23e2c88a'/%3E%3C/svg%3E"
   >
 
-  <!-- Editorial Mediterranean Typography -->
+  <!-- Editorial serif, clean body sans, and warm handwritten script with full Catalan diacritics -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,40..60,400..500;1,9..144,40..60,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,40..60,400..500;1,9..144,40..60,400&display=swap"
     rel="stylesheet"
   >
 
@@ -56,20 +56,36 @@
     </div>
   </div>
 
+  <!-- Subtle warm holiday fairy-light garland draped along the top edge -->
+  <div class="fairy-strand" aria-hidden="true">
+    <svg viewBox="0 0 1200 48" preserveAspectRatio="none" fill="none">
+      <path d="M-20 4 Q 150 40, 320 12 T 660 16 T 1000 12 T 1220 26" stroke="#243a2e" stroke-opacity="0.34" stroke-width="1.3"/>
+      <g class="fairy-bulbs">
+        <circle class="bulb bulb--a" cx="82" cy="18" r="3.2"/>
+        <circle class="bulb bulb--b" cx="168" cy="24" r="2.8"/>
+        <circle class="bulb bulb--c" cx="256" cy="20" r="3.1"/>
+        <circle class="bulb bulb--a" cx="352" cy="12" r="2.6"/>
+        <circle class="bulb bulb--b" cx="458" cy="22" r="3.2"/>
+        <circle class="bulb bulb--c" cx="566" cy="23" r="2.8"/>
+        <circle class="bulb bulb--a" cx="678" cy="15" r="3.1"/>
+        <circle class="bulb bulb--b" cx="786" cy="10" r="2.7"/>
+        <circle class="bulb bulb--c" cx="892" cy="14" r="3.2"/>
+        <circle class="bulb bulb--a" cx="998" cy="13" r="2.7"/>
+        <circle class="bulb bulb--b" cx="1104" cy="21" r="3.1"/>
+      </g>
+    </svg>
+  </div>
+
   <main class="page-shell">
     <header class="hero">
-      <div class="hero__crest" aria-hidden="true">
-        <svg viewBox="0 0 88 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 20c9-2 17-3 25-2"/>
-          <path d="M17 18c-1.8-3.8-4.5-5.6-8-5.4.6 3.5 3 5.5 6.4 5.7"/>
-          <path d="M26 17.5c-1.4-3.7-3.8-5.7-7.2-5.9.3 3.4 2.4 5.6 5.6 6"/>
-          <path d="M22 18.6c-.8 3.2-2.7 5.2-5.7 5.8-.3-2.9 1.3-5 4.2-5.7"/>
-          <path d="M80 20c-9-2-17-3-25-2"/>
-          <path d="M71 18c1.8-3.8 4.5-5.6 8-5.4-.6 3.5-3 5.5-6.4 5.7"/>
-          <path d="M62 17.5c1.4-3.7 3.8-5.7 7.2-5.9-.3 3.4-2.4 5.6-5.6 6"/>
-          <path d="M66 18.6c.8 3.2 2.7 5.2 5.7 5.8.3-2.9-1.3-5-4.2-5.7"/>
-          <path d="M44 5c.9 5.5 4.5 9.1 10 10-5.5.9-9.1 4.5-10 10-.9-5.5-4.5-9.1-10-10 5.5-.9 9.1-4.5 10-10Z" fill="currentColor" stroke="none"/>
-        </svg>
+      <div class="hero__garland" aria-hidden="true">
+        <img
+          src="assets/garland.webp"
+          alt=""
+          width="880"
+          height="256"
+          decoding="async"
+        >
       </div>
 
       <p class="hero__eyebrow" id="hero-eyebrow">1 — 24 de desembre</p>
@@ -79,7 +95,7 @@
       </h1>
 
       <p class="hero__subtitle">
-        Vint-i-quatre petites excuses per somriure, brindar i sumar bons plans aquest desembre.
+        Vint-i-quatre sobres amb petites excuses per somriure, brindar i sumar bons plans aquest Nadal.
       </p>
 
       <div class="status-bar" aria-label="Estat del calendari">
@@ -125,7 +141,7 @@
         </span>
         <span class="legend-item">
           <span class="legend-swatch legend-swatch--open"></span>
-          Porta oberta · toca per rellegir
+          Sobre obert · toca per rellegir
         </span>
       </div>
     </section>
@@ -161,7 +177,7 @@
     </div>
   </footer>
 
-  <!-- Day Reveal Modal -->
+  <!-- Handmade Christmas Postcard Reveal Modal -->
   <div
     id="day-modal-backdrop"
     class="modal-backdrop"
@@ -170,65 +186,121 @@
     aria-labelledby="modal-title"
     aria-hidden="true"
   >
-    <article id="day-modal-card" class="modal-card">
-      <div class="modal-card__top">
-        <div class="modal-card__meta">
-          <span id="modal-day-label" class="modal-card__day">Dia 01 · Desembre</span>
-          <span id="modal-category" class="modal-card__category">Val</span>
-        </div>
-        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tancar finestra">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18"/>
-          </svg>
-        </button>
-      </div>
+    <div class="postcard-stage">
+      <button type="button" id="modal-close-btn" class="postcard-close" aria-label="Tancar postal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
 
-      <div class="modal-card__body">
-        <div id="modal-medallion" class="modal-medallion" aria-hidden="true"></div>
+      <!-- Subtle tilted envelope card peeking behind the handwritten postcard -->
+      <div class="postcard-backing" aria-hidden="true"></div>
 
-        <blockquote id="modal-quote" class="modal-quote"></blockquote>
+      <article id="day-modal-card" class="postcard">
+        <div class="postcard__scroll">
+          <!-- Postcard top: handwritten opening + vintage serrated Christmas postage stamp -->
+          <header class="postcard__head">
+            <div class="postcard__head-left">
+              <span id="modal-day-label" class="postcard__date">1 de desembre</span>
+              <p id="modal-greeting" class="postcard__greeting"></p>
+            </div>
 
-        <div class="ticket">
-          <span id="modal-tag" class="ticket__tag"></span>
-          <h2 id="modal-title" class="ticket__title"></h2>
-          <hr class="ticket__divider">
-          <p id="modal-plan" class="ticket__text"></p>
-          <p id="modal-note" class="ticket__note" hidden></p>
-        </div>
+            <div class="postage-cluster" aria-hidden="true">
+              <div class="postmark">
+                <span class="postmark__ring"></span>
+                <span id="modal-postmark" class="postmark__city">BARCELONA</span>
+                <span class="postmark__sub">DES · NADAL</span>
+              </div>
+              <div class="postage-stamp">
+                <span class="postage-stamp__top">★ DES ★</span>
+                <span id="modal-stamp-num" class="postage-stamp__num">01</span>
+                <span class="postage-stamp__bot">CORREU</span>
+              </div>
+            </div>
+          </header>
 
-        <div class="modal-actions">
-          <button type="button" id="modal-redeem-btn" class="btn btn--primary"></button>
-          <button type="button" id="modal-copy-btn" class="btn btn--ghost">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="2"/>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          <!-- Hand-painted watercolor vignette blended directly into the cotton paper -->
+          <figure class="postcard__art-wrap">
+            <img
+              id="modal-art-img"
+              class="postcard__art"
+              src="assets/garland.webp"
+              alt=""
+              decoding="async"
+            >
+          </figure>
+
+          <!-- Warm editorial Catalan quote -->
+          <blockquote id="modal-quote" class="postcard__quote"></blockquote>
+
+          <!-- Hand-drawn sprig separator -->
+          <div class="postcard__rule" aria-hidden="true">
+            <svg viewBox="0 0 180 14" fill="none">
+              <path d="M4 7 H72 M108 7 H176" stroke="currentColor" stroke-opacity="0.34" stroke-width="0.9" stroke-dasharray="2 3"/>
+              <path d="M90 2.5 C90.7 5.5, 92.5 6.3, 95.5 7 C92.5 7.7, 90.7 8.5, 90 11.5 C89.3 8.5, 87.5 7.7, 84.5 7 C87.5 6.3, 89.3 5.5, 90 2.5 Z" fill="#9f3626" fill-opacity="0.78"/>
+              <circle cx="79" cy="7" r="1.4" fill="currentColor" fill-opacity="0.55"/>
+              <circle cx="101" cy="7" r="1.4" fill="currentColor" fill-opacity="0.55"/>
             </svg>
-            <span id="modal-copy-label">Copiar pla</span>
-          </button>
+          </div>
+
+          <!-- Tucked-in paper voucher slip held by translucent holiday washi tape -->
+          <div id="modal-note-slip" class="note-slip">
+            <span id="modal-washi" class="washi-tape washi-tape--stripe-red" aria-hidden="true"></span>
+
+            <div class="note-slip__meta">
+              <span id="modal-category" class="note-slip__kind">Val d’amistat</span>
+              <span class="note-slip__dot" aria-hidden="true">·</span>
+              <span id="modal-tag" class="note-slip__when">Quan vulguis</span>
+            </div>
+
+            <h2 id="modal-title" class="note-slip__title"></h2>
+            <p id="modal-plan" class="note-slip__plan"></p>
+            <p id="modal-ps" class="note-slip__ps"></p>
+
+            <!-- Embossed cranberry-terracotta wax seal stamped onto the corner once marked done -->
+            <div id="modal-wax-seal" class="wax-seal" aria-hidden="true">
+              <span class="wax-seal__inner">
+                <span id="modal-wax-text" class="wax-seal__text">FET</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Personal stationery actions -->
+          <div class="postcard__actions">
+            <button type="button" id="modal-redeem-btn" class="stamp-btn stamp-btn--primary"></button>
+            <button type="button" id="modal-copy-btn" class="stamp-btn stamp-btn--paper">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span id="modal-copy-label">Copiar per WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- Gentle page-turner footer -->
+          <nav class="postcard__nav" aria-label="Navegació entre dies">
+            <button type="button" id="modal-prev-btn" class="postcard__nav-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"/>
+              </svg>
+              <span id="modal-prev-label">Anterior</span>
+            </button>
+
+            <span id="modal-nav-counter" class="postcard__nav-counter">01 de 24</span>
+
+            <button type="button" id="modal-next-btn" class="postcard__nav-btn">
+              <span id="modal-next-label">Següent</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6"/>
+              </svg>
+            </button>
+          </nav>
         </div>
-      </div>
-
-      <nav class="modal-nav" aria-label="Navegació entre dies">
-        <button type="button" id="modal-prev-btn" class="modal-nav__btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m15 18-6-6 6-6"/>
-          </svg>
-          <span id="modal-prev-label">Anterior</span>
-        </button>
-
-        <span id="modal-nav-counter" class="modal-nav__counter">1 / 24</span>
-
-        <button type="button" id="modal-next-btn" class="modal-nav__btn">
-          <span id="modal-next-label">Següent</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 6 6 6-6 6"/>
-          </svg>
-        </button>
-      </nav>
-    </article>
+      </article>
+    </div>
   </div>
 
-  <!-- Collected Vouchers & Plans Modal -->
+  <!-- Collected Vouchers & Plans Folder Modal -->
   <div
     id="wallet-modal-backdrop"
     class="modal-backdrop"
@@ -237,23 +309,29 @@
     aria-labelledby="wallet-modal-title"
     aria-hidden="true"
   >
-    <article class="modal-card modal-card--wallet">
-      <div class="modal-card__top">
-        <div class="wallet-header">
-          <h2 id="wallet-modal-title" class="wallet-header__title">Els meus plans i vals</h2>
-          <p id="wallet-modal-sub" class="wallet-header__sub">
-            Totes les sorpreses que ja has descobert aquest desembre.
-          </p>
-        </div>
-        <button type="button" id="wallet-close-btn" class="modal-close" aria-label="Tancar llista de vals">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18"/>
-          </svg>
-        </button>
-      </div>
+    <div class="postcard-stage postcard-stage--wallet">
+      <button type="button" id="wallet-close-btn" class="postcard-close" aria-label="Tancar llista de vals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
 
-      <div id="wallet-list" class="wallet-list"></div>
-    </article>
+      <div class="postcard-backing postcard-backing--wallet" aria-hidden="true"></div>
+
+      <article class="postcard postcard--wallet">
+        <div class="postcard__scroll">
+          <div class="wallet-header">
+            <p class="wallet-header__kicker">Guardats dins el sobre</p>
+            <h2 id="wallet-modal-title" class="wallet-header__title">Els meus plans i vals</h2>
+            <p id="wallet-modal-sub" class="wallet-header__sub">
+              Totes les sorpreses que ja has descobert aquest desembre.
+            </p>
+          </div>
+
+          <div id="wallet-list" class="wallet-list"></div>
+        </div>
+      </article>
+    </div>
   </div>
 
   <!-- Friendly floating toast -->

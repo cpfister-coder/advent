@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Calendari d'Advent — Interactive Logic, Date Locking & Particle Canvases
+   Calendari d'Advent — Interactive Logic, Date Locking & Handmade Postcards
    ========================================================================== */
 
 (() => {
@@ -86,18 +86,27 @@
     ambientCanvas: document.getElementById('ambient-canvas'),
     confettiCanvas: document.getElementById('confetti-canvas'),
 
-    // Day reveal modal
+    // Handmade Christmas postcard modal
     dayBackdrop: document.getElementById('day-modal-backdrop'),
+    dayStage: document.querySelector('#day-modal-backdrop .postcard-stage'),
     dayCard: document.getElementById('day-modal-card'),
+    dayScroll: document.querySelector('#day-modal-card .postcard__scroll'),
     dayCloseBtn: document.getElementById('modal-close-btn'),
     modalDayLabel: document.getElementById('modal-day-label'),
-    modalCategory: document.getElementById('modal-category'),
-    modalMedallion: document.getElementById('modal-medallion'),
+    modalGreeting: document.getElementById('modal-greeting'),
+    modalPostmark: document.getElementById('modal-postmark'),
+    modalStampNum: document.getElementById('modal-stamp-num'),
+    modalArtImg: document.getElementById('modal-art-img'),
     modalQuote: document.getElementById('modal-quote'),
+    modalNoteSlip: document.getElementById('modal-note-slip'),
+    modalWashi: document.getElementById('modal-washi'),
+    modalCategory: document.getElementById('modal-category'),
     modalTag: document.getElementById('modal-tag'),
     modalTitle: document.getElementById('modal-title'),
     modalPlan: document.getElementById('modal-plan'),
-    modalNote: document.getElementById('modal-note'),
+    modalPs: document.getElementById('modal-ps'),
+    modalWaxSeal: document.getElementById('modal-wax-seal'),
+    modalWaxText: document.getElementById('modal-wax-text'),
     modalRedeemBtn: document.getElementById('modal-redeem-btn'),
     modalCopyBtn: document.getElementById('modal-copy-btn'),
     modalCopyLabel: document.getElementById('modal-copy-label'),
@@ -107,7 +116,7 @@
     modalNextLabel: document.getElementById('modal-next-label'),
     modalNavCounter: document.getElementById('modal-nav-counter'),
 
-    // Vouchers modal
+    // Vouchers folder modal
     walletBackdrop: document.getElementById('wallet-modal-backdrop'),
     walletCloseBtn: document.getElementById('wallet-close-btn'),
     walletSub: document.getElementById('wallet-modal-sub'),
@@ -145,6 +154,14 @@
 
   function padTwo(num) {
     return String(num).padStart(2, '0');
+  }
+
+  /* Gently preload the small watercolor assets in the background after load */
+  function preloadWatercolorArt() {
+    Object.values(CARD_ART).forEach((art) => {
+      const img = new Image();
+      img.src = art.src;
+    });
   }
 
   /* Toast Notification */
@@ -187,13 +204,20 @@
     dom.walletBadge.textContent = String(visibleOpenedCount);
     dom.progressFill.style.width = `${(visibleOpenedCount / ADVENT_DAYS.length) * 100}%`;
 
-    // Sync Preview Mode controls & banner
     dom.previewToggle.checked = state.previewMode;
     dom.previewBanner.hidden = !state.previewMode;
 
-    // Sync Snow toggle
     dom.snowToggle.checked = state.snowEnabled;
     dom.ambientCanvas.classList.toggle('is-hidden', !state.snowEnabled);
+  }
+
+  /* Pick understated festive ornament for each door flap */
+  function getDoorOrnament(entry) {
+    if (entry.featured || entry.finale) return ICONS.starFour;
+    const mod = entry.day % 3;
+    if (mod === 0) return ICONS.hollyDot;
+    if (mod === 1) return ICONS.twigTiny;
+    return ICONS.starFour;
   }
 
   /* Build Door DOM Node */
@@ -220,7 +244,7 @@
       <span class="door__flap" aria-hidden="true">
         <span class="door__front">
           <span class="door__frame"></span>
-          <span class="door__ornament">${entry.featured || entry.finale ? ICONS.starFour : ''}</span>
+          <span class="door__ornament">${getDoorOrnament(entry)}</span>
           <span class="door__number">${entry.day}</span>
           <span class="door__hint"></span>
         </span>
@@ -264,7 +288,7 @@
         : `<span>Veure</span>`;
       btn.setAttribute(
         'aria-label',
-        `Dia ${entry.day} de desembre: ${entry.shortLabel}. Obert. Toca per tornar a veure el detall.`
+        `Dia ${entry.day} de desembre: ${entry.shortLabel}. Obert. Toca per tornar a llegir la postal.`
       );
     } else if (isToday) {
       hintEl.innerHTML = `<span>Avui · Obrir</span>`;
@@ -308,7 +332,7 @@
 
     if (!unlocked) {
       btn.classList.remove('is-shaking');
-      void btn.offsetWidth; // Force reflow so repeated taps re-trigger shake
+      void btn.offsetWidth;
       btn.classList.add('is-shaking');
       btn.addEventListener(
         'animationend',
@@ -360,7 +384,7 @@
     }
   }
 
-  /* Day Reveal Modal */
+  /* Handmade Christmas Postcard Reveal Modal */
   function openDayModal(dayNumber) {
     const entry = ADVENT_DAYS.find((d) => d.day === dayNumber);
     if (!entry) return;
@@ -375,54 +399,79 @@
     }
 
     state.activeDay = dayNumber;
-
-    // Close wallet if open
     closeWalletModal({ restoreFocus: false });
 
-    // Apply card variant classes
-    dom.dayCard.className = `modal-card modal-card--${entry.finish}`;
-    if (entry.featured || entry.finale) {
-      dom.dayCard.classList.add('modal-card--featured');
-    }
+    const isSpecial = Boolean(entry.featured || entry.finale);
+    const isForestFeatured = Boolean(entry.featured && entry.finish === 'forest');
 
-    dom.modalDayLabel.textContent = `Dia ${padTwo(entry.day)} · Desembre`;
-    dom.modalCategory.textContent = entry.category;
-    dom.modalMedallion.innerHTML = ICONS[entry.icon] || ICONS.star;
+    dom.dayStage.className = 'postcard-stage';
+    if (isSpecial) dom.dayStage.classList.add('is-featured');
+    if (isForestFeatured) dom.dayStage.classList.add('is-forest-featured');
+
+    dom.dayCard.className = `postcard postcard--${entry.finish}`;
+    if (isSpecial) dom.dayCard.classList.add('postcard--featured');
+    if (isForestFeatured) dom.dayCard.classList.add('postcard--forest-featured');
+
+    // Subtle organic handmade angle per card & taped slip
+    const tilt = typeof entry.tilt === 'number' ? entry.tilt : 0;
+    dom.dayCard.style.setProperty('--card-tilt', `${tilt}deg`);
+    dom.modalNoteSlip.style.setProperty('--slip-tilt', `${(-tilt * 0.85).toFixed(2)}deg`);
+
+    dom.modalDayLabel.textContent = `${entry.day} de desembre`;
+    dom.modalGreeting.textContent = entry.greeting;
+    dom.modalPostmark.textContent = entry.postmark || 'BARCELONA';
+    dom.modalStampNum.textContent = padTwo(entry.day);
+
+    // Swap hand-painted watercolor artwork
+    const art = CARD_ART[entry.art] || CARD_ART.garland;
+    dom.modalArtImg.src = art.src;
+    dom.modalArtImg.alt = art.alt;
+    dom.modalArtImg.className = `postcard__art ${art.sizeClass}`;
+
     dom.modalQuote.textContent = `«${entry.quote}»`;
+
+    // Holiday washi tape stripe style
+    dom.modalWashi.className = `washi-tape washi-tape--${entry.tape || 'stripe-red'}`;
+
+    dom.modalCategory.textContent = entry.category;
     dom.modalTag.textContent = entry.tag;
     dom.modalTitle.textContent = entry.title;
     dom.modalPlan.textContent = entry.plan;
+    dom.modalPs.textContent = entry.ps ? `P.D. ${entry.ps}` : '';
+    dom.modalPs.hidden = !entry.ps;
 
-    if (entry.note) {
-      dom.modalNote.textContent = entry.note;
-      dom.modalNote.hidden = false;
-    } else {
-      dom.modalNote.textContent = '';
-      dom.modalNote.hidden = true;
-    }
-
-    // Reset copy button text
+    // Reset scroll & copy label
+    dom.dayScroll.scrollTop = 0;
     clearTimeout(state.copyResetTimer);
-    dom.modalCopyLabel.textContent = 'Copiar pla';
+    dom.modalCopyLabel.textContent = 'Copiar per WhatsApp';
 
-    updateModalRedeemButton(entry);
+    updateModalSealAndButton(entry, { animate: false });
     updateModalNav(entry.day, dateInfo);
 
     dom.dayBackdrop.classList.add('is-visible');
     dom.dayBackdrop.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
 
-    // Focus close button gracefully for keyboard & screen readers
     window.requestAnimationFrame(() => dom.dayCloseBtn.focus({ preventScroll: true }));
   }
 
-  function updateModalRedeemButton(entry) {
+  function updateModalSealAndButton(entry, { animate = false } = {}) {
     const isDone = state.redeemedDays.has(entry.day);
+
+    dom.modalWaxSeal.classList.remove('just-stamped');
+    dom.modalWaxSeal.classList.toggle('is-stamped', isDone);
+    dom.modalWaxText.textContent = isDone ? entry.sealText || 'FET' : 'SEGELL';
+
+    if (isDone && animate) {
+      void dom.modalWaxSeal.offsetWidth;
+      dom.modalWaxSeal.classList.add('just-stamped');
+    }
+
     dom.modalRedeemBtn.classList.toggle('is-active', isDone);
     dom.modalRedeemBtn.setAttribute('aria-pressed', String(isDone));
     dom.modalRedeemBtn.innerHTML = isDone
-      ? `${ICONS.check}<span>${entry.actionDoneLabel}</span>`
-      : `<span>${entry.actionLabel}</span>`;
+      ? `${ICONS.check}<span>Segellat · ${entry.actionDoneLabel}</span>`
+      : `${ICONS.seal}<span>${entry.actionLabel}</span>`;
   }
 
   function updateModalNav(dayNumber, dateInfo) {
@@ -435,7 +484,7 @@
     dom.modalNextBtn.disabled = !canNext;
     dom.modalPrevLabel.textContent = prevDay ? `Dia ${prevDay}` : 'Inici';
     dom.modalNextLabel.textContent = nextDay ? `Dia ${nextDay}` : 'Final';
-    dom.modalNavCounter.textContent = `${dayNumber} / 24`;
+    dom.modalNavCounter.textContent = `${padTwo(dayNumber)} de 24`;
   }
 
   function closeDayModal({ restoreFocus = true } = {}) {
@@ -460,16 +509,20 @@
     const wasDone = state.redeemedDays.has(entry.day);
     if (wasDone) {
       state.redeemedDays.delete(entry.day);
-      showToast(`Dia ${entry.day} marcat com a pendent.`);
+      showToast(`Segell tret del dia ${entry.day}.`);
     } else {
       state.redeemedDays.add(entry.day);
-      const rect = dom.modalRedeemBtn.getBoundingClientRect();
-      confetti.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
-      showToast(`${entry.actionDoneLabel}! Guardat al calendari ✨`);
+      const sealRect = dom.modalWaxSeal.getBoundingClientRect();
+      confetti.burst(
+        sealRect.left + sealRect.width / 2,
+        sealRect.top + sealRect.height / 2,
+        20
+      );
+      showToast(`${entry.actionDoneLabel}! Segellat al calendari ✨`);
     }
 
     saveRedeemed();
-    updateModalRedeemButton(entry);
+    updateModalSealAndButton(entry, { animate: !wasDone });
 
     const doorBtn = document.getElementById(`advent-door-${entry.day}`);
     if (doorBtn) applyDoorVisualState(doorBtn, entry);
@@ -481,12 +534,12 @@
     if (!entry) return;
 
     const lines = [
-      `✨ Dia ${entry.day} de desembre — ${entry.title}`,
+      `🎄 Dia ${entry.day} de desembre — ${entry.title}`,
       `«${entry.quote}»`,
       '',
       entry.plan,
     ];
-    if (entry.note) lines.push(entry.note);
+    if (entry.ps) lines.push(`P.D. ${entry.ps}`);
     const shareText = lines.join('\n');
 
     let copied = false;
@@ -517,34 +570,34 @@
 
     if (copied) {
       dom.modalCopyLabel.textContent = 'Copiat ✓';
-      showToast('Pla copiat! Llest per enviar per WhatsApp 💬');
+      showToast('Postal copiada! Llista per enviar per WhatsApp 💬');
       clearTimeout(state.copyResetTimer);
       state.copyResetTimer = window.setTimeout(() => {
-        dom.modalCopyLabel.textContent = 'Copiar pla';
+        dom.modalCopyLabel.textContent = 'Copiar per WhatsApp';
       }, 2200);
     } else {
       showToast('No s’ha pogut copiar automàticament.');
     }
   }
 
-  /* Collected Vouchers Wallet Modal */
+  /* Collected Vouchers Folder Modal */
   function openWalletModal() {
     state.lastFocusedEl = dom.openWalletBtn;
     const dateInfo = getCalendarDateInfo();
     const visibleEntries = ADVENT_DAYS.filter((entry) => isDayVisiblyOpened(entry.day, dateInfo));
 
     if (visibleEntries.length === 0) {
-      dom.walletSub.textContent = 'Encara no has obert cap porta.';
+      dom.walletSub.textContent = 'Encara no has obert cap sobre.';
       dom.walletList.innerHTML = `
         <div class="wallet-empty">
-          Quan obris la primera porta del calendari, els teus vals, reptes i plans apareixeran aquí ben guardats.
+          Quan obris la primera porta del calendari, les teves postals, vals i plans apareixeran aquí ben guardats.
         </div>
       `;
     } else {
       const doneCount = visibleEntries.filter((e) => state.redeemedDays.has(e.day)).length;
       dom.walletSub.textContent = `${visibleEntries.length} ${
-        visibleEntries.length === 1 ? 'descobert' : 'descoberts'
-      } · ${doneCount} ${doneCount === 1 ? 'completat' : 'completats'}`;
+        visibleEntries.length === 1 ? 'obert' : 'oberts'
+      } · ${doneCount} ${doneCount === 1 ? 'segellat' : 'segellats'}`;
 
       const frag = document.createDocumentFragment();
       visibleEntries.forEach((entry) => {
@@ -556,7 +609,7 @@
         if (isDone) item.classList.add('wallet-item--redeemed');
 
         item.innerHTML = `
-          <span class="wallet-item__day">${entry.day}</span>
+          <span class="wallet-item__day">${padTwo(entry.day)}</span>
           <span class="wallet-item__info">
             <span class="wallet-item__title">${entry.title}</span>
             <span class="wallet-item__desc">${entry.plan}</span>
@@ -733,12 +786,12 @@
   })();
 
   /* ========================================================================
-     Celebratory Warm Mediterranean Confetti & Starlight Sparkles
+     Celebratory Warm Holiday Confetti & Gold Starlight Sparkles
      ======================================================================== */
   const confetti = (() => {
     const canvas = dom.confettiCanvas;
     const ctx = canvas.getContext('2d');
-    const COLORS = ['#c8a252', '#e2c88a', '#bc5537', '#d87a5d', '#1d3c2e', '#fcf9f3'];
+    const COLORS = ['#c8a252', '#e2c88a', '#a63829', '#bc5537', '#1d3c2e', '#fcf9f2'];
     let width = 0;
     let height = 0;
     let sparks = [];
@@ -864,7 +917,7 @@
 
     dom.resetBtn.addEventListener('click', handleResetClick);
 
-    // Day modal events
+    // Postcard modal events
     dom.dayCloseBtn.addEventListener('click', () => closeDayModal());
     dom.dayBackdrop.addEventListener('click', (e) => {
       if (e.target === dom.dayBackdrop) closeDayModal();
@@ -914,7 +967,6 @@
       }
     });
 
-    // Pause ambient canvas when tab is backgrounded
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         ambient.stop();
@@ -930,4 +982,5 @@
   if (state.snowEnabled) {
     ambient.start();
   }
+  window.addEventListener('load', preloadWatercolorArt, { once: true });
 })();
