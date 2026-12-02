@@ -216,8 +216,8 @@ const ADVENT_DAYS = [
     title: 'Vermut al sol?',
     plan: 'Què et sembla si demà fem un vermut al sol? ☀️🕶️',
     extra: {
-      label: '🫒 Petit repte durant el vermut',
-      text: 'Escollim algú que passi per davant de la terrassa i ens inventem la seva vida secreta (a què es dedica, on va amb tanta pressa o quin drama porta). Guanya la història més absurda!',
+      label: '🚫 Repte ràpid durant el vermut',
+      text: 'Prohibit fer servir la lletra «A» durant la pròxima conversa! Qui s’equivoqui i en digui una perd (i paga les olives 😉).',
     },
     ps: 'Olives, patates xips, gel ben fred i zero presses. T’hi apuntes?',
     tag: '6 de desembre',
