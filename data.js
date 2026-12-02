@@ -211,10 +211,10 @@ const ADVENT_DAYS = [
     postmark: 'VERMUT',
     category: 'Proposta & repte',
     shortLabel: 'Vermut al sol?',
-    greeting: 'Proposta per demà…',
+    greeting: 'Proposta per avui…',
     quote: 'El veritable luxe mediterrani és una terrassa assolellada i no mirar el rellotge.',
     title: 'Vermut al sol?',
-    plan: 'Què et sembla si demà fem un vermut al sol? ☀️🕶️',
+    plan: 'Què et sembla si avui em passes a buscar i anem a fer un vermut al sol a un lloc secret fora de Blanes? ☀️🕶️',
     extra: {
       label: '🚫 Repte ràpid durant el vermut',
       text: 'Prohibit fer servir la lletra «A» durant la pròxima conversa! Qui s’equivoqui i en digui una perd (i paga les olives 😉).',
