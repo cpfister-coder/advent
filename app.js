@@ -110,6 +110,7 @@
     modalTitle: document.getElementById('modal-title'),
     modalPlan: document.getElementById('modal-plan'),
     modalVideoWrap: document.getElementById('modal-video-wrap'),
+    modalVideoHeading: document.getElementById('modal-video-heading'),
     modalVideoIframe: document.getElementById('modal-video-iframe'),
     modalVideoExternal: document.getElementById('modal-video-external'),
     modalVideoLabel: document.getElementById('modal-video-label'),
@@ -497,11 +498,27 @@
 
     // Embedded YouTube player (with subtle YouTube link fallback) or plain link button
     const videoId = entry.link ? extractYouTubeId(entry.link.url) : null;
+    const placeVideoAtBottom = Boolean(entry.link && videoId && entry.link.atBottom);
+    dom.modalNoteSlip.classList.toggle('has-bottom-video', placeVideoAtBottom);
+    dom.modalVideoWrap.classList.toggle('song-player--bottom', placeVideoAtBottom);
+    if (placeVideoAtBottom) {
+      dom.modalPs.after(dom.modalVideoWrap);
+    } else {
+      dom.modalPlan.after(dom.modalVideoWrap);
+    }
+
     if (entry.link && videoId) {
       const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0`;
       if (dom.modalVideoIframe.dataset.videoId !== videoId) {
         dom.modalVideoIframe.src = embedUrl;
         dom.modalVideoIframe.dataset.videoId = videoId;
+      }
+      if (entry.link.heading) {
+        dom.modalVideoHeading.textContent = entry.link.heading;
+        dom.modalVideoHeading.hidden = false;
+      } else {
+        dom.modalVideoHeading.textContent = '';
+        dom.modalVideoHeading.hidden = true;
       }
       dom.modalVideoIframe.title = `${entry.link.label} — YouTube`;
       dom.modalVideoExternal.href = entry.link.url;
@@ -678,9 +695,12 @@
       const lines = [`🎄 Dia ${entry.day} de desembre — ${entry.title}`];
       if (entry.quote) lines.push(`«${entry.quote}»`);
       if (entry.plan) lines.push('', entry.plan);
-      if (entry.link) lines.push(entry.link.url);
+      if (entry.link && !entry.link.atBottom) lines.push(entry.link.url);
       if (entry.extra) lines.push('', `${entry.extra.label}: ${entry.extra.text}`);
       if (entry.ps) lines.push('', `P.D. ${entry.ps}`);
+      if (entry.link && entry.link.atBottom) {
+        lines.push('', entry.link.heading ? `${entry.link.heading}: ${entry.link.url}` : entry.link.url);
+      }
       shareText = lines.join('\n');
     }
 

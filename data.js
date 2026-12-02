@@ -94,7 +94,9 @@ const ADVENT_DAYS = [
     plan: 'Val per fer-me una pregunta sense filtres — la que vulguis, per atrevida o indiscreta que sigui — i prometo respondre’t la veritat. Això sí… després jo te’n podré tornar una altra.',
     link: {
       url: 'https://www.youtube.com/watch?v=_TmVE-ZCieY&list=RDcSnNtx5eu00&index=4',
-      label: 'Escoltar la cançó d’avui',
+      label: 'Escoltar la cançó',
+      heading: '🎁 Un petit regal per acabar',
+      atBottom: true,
       sub: 'youtube.com',
     },
     extra: {
