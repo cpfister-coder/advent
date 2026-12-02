@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendari d’Advent · 24 Dies de Bons Plans</title>
+  <meta
+    name="description"
+    content="Un calendari d’Advent interactiu de l’1 al 24 de desembre ple de frases càlides en català, mini-plans, vals d’amistat i escapades d’hivern."
+  >
+  <meta name="theme-color" content="#162e23">
+
+  <!-- Open Graph for clean link previews on WhatsApp / iMessage -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Calendari d’Advent · 24 Dies de Bons Plans">
+  <meta
+    property="og:description"
+    content="Vint-i-quatre petites excuses per somriure, brindar i sumar bons plans aquest desembre."
+  >
+  <meta property="og:locale" content="ca_ES">
+
+  <!-- Minimal inline SVG favicon -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162e23'/%3E%3Crect x='7' y='7' width='50' height='50' rx='11' fill='none' stroke='%23c8a252' stroke-width='2' stroke-opacity='0.65'/%3E%3Cpath d='M32 14c1.6 10.2 7.8 16.4 18 18-10.2 1.6-16.4 7.8-18 18-1.6-10.2-7.8-16.4-18-18 10.2-1.6 16.4-7.8 18-18Z' fill='%23e2c88a'/%3E%3C/svg%3E"
+  >
+
+  <!-- Editorial Mediterranean Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,SOFT,wght@0,9..144,40..60,400..500;1,9..144,40..60,400&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle ambient winter sparkles / soft snow -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Celebratory confetti & gold sparkle burst when opening a door -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Discreet banner shown only while Preview Mode is active -->
+  <div id="preview-banner" class="preview-banner" role="status" hidden>
+    <div class="preview-banner__inner">
+      <span class="preview-banner__dot" aria-hidden="true"></span>
+      <span class="preview-banner__text">
+        Mode vista prèvia actiu · Tots els 24 dies estan desbloquejats per provar-los
+      </span>
+      <button type="button" id="preview-banner-exit" class="preview-banner__exit">
+        Sortir
+      </button>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <header class="hero">
+      <div class="hero__crest" aria-hidden="true">
+        <svg viewBox="0 0 88 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 20c9-2 17-3 25-2"/>
+          <path d="M17 18c-1.8-3.8-4.5-5.6-8-5.4.6 3.5 3 5.5 6.4 5.7"/>
+          <path d="M26 17.5c-1.4-3.7-3.8-5.7-7.2-5.9.3 3.4 2.4 5.6 5.6 6"/>
+          <path d="M22 18.6c-.8 3.2-2.7 5.2-5.7 5.8-.3-2.9 1.3-5 4.2-5.7"/>
+          <path d="M80 20c-9-2-17-3-25-2"/>
+          <path d="M71 18c1.8-3.8 4.5-5.6 8-5.4-.6 3.5-3 5.5-6.4 5.7"/>
+          <path d="M62 17.5c1.4-3.7 3.8-5.7 7.2-5.9-.3 3.4-2.4 5.6-5.6 6"/>
+          <path d="M66 18.6c.8 3.2 2.7 5.2 5.7 5.8.3-2.9-1.3-5-4.2-5.7"/>
+          <path d="M44 5c.9 5.5 4.5 9.1 10 10-5.5.9-9.1 4.5-10 10-.9-5.5-4.5-9.1-10-10 5.5-.9 9.1-4.5 10-10Z" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+
+      <p class="hero__eyebrow" id="hero-eyebrow">1 — 24 de desembre</p>
+
+      <h1 class="hero__title">
+        Calendari <em>d’Advent</em>
+      </h1>
+
+      <p class="hero__subtitle">
+        Vint-i-quatre petites excuses per somriure, brindar i sumar bons plans aquest desembre.
+      </p>
+
+      <div class="status-bar" aria-label="Estat del calendari">
+        <span class="status-bar__date" id="status-date">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+            <path d="M3.5 9.8h17M8 3v3.5M16 3v3.5"/>
+          </svg>
+          <span id="status-date-text">Desembre</span>
+        </span>
+
+        <span class="status-bar__sep" aria-hidden="true"></span>
+
+        <span class="status-bar__progress">
+          <span class="progress-track" aria-hidden="true">
+            <span class="progress-fill" id="progress-fill"></span>
+          </span>
+          <span>
+            <strong class="status-bar__count" id="opened-count">0</strong> / 24 oberts
+          </span>
+        </span>
+
+        <span class="status-bar__sep" aria-hidden="true"></span>
+
+        <button type="button" id="open-wallet-btn" class="vouchers-trigger">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 8.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v1.8a1.7 1.7 0 0 0 0 3.4v1.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1.8a1.7 1.7 0 0 0 0-3.4V8.5Z"/>
+            <path d="M10 6.5v11" stroke-dasharray="2 2"/>
+          </svg>
+          <span>Els meus vals</span>
+          <span class="vouchers-trigger__badge" id="wallet-badge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="calendar-section" aria-label="Portes del calendari d’Advent">
+      <div id="calendar-grid" class="calendar-grid"></div>
+
+      <div class="calendar-legend" aria-hidden="true">
+        <span class="legend-item">
+          <span class="legend-swatch"></span>
+          Data marcada al calendari
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch legend-swatch--open"></span>
+          Porta oberta · toca per rellegir
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__signoff">
+        Fet amb bon rotllo per a un desembre ple de plans.
+      </p>
+
+      <div class="site-footer__controls">
+        <label class="toggle-control" for="preview-mode-toggle" title="Desbloqueja tots els 24 dies per provar el calendari">
+          <input type="checkbox" id="preview-mode-toggle">
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span>Preview Mode (Unlock All)</span>
+        </label>
+
+        <label class="toggle-control" for="snow-toggle" title="Activa o desactiva la neu suau de fons">
+          <input type="checkbox" id="snow-toggle" checked>
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span>Neu suau</span>
+        </label>
+
+        <button type="button" id="reset-progress-btn" class="footer-reset-btn">
+          Reiniciar progrés
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Day Reveal Modal -->
+  <div
+    id="day-modal-backdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-hidden="true"
+  >
+    <article id="day-modal-card" class="modal-card">
+      <div class="modal-card__top">
+        <div class="modal-card__meta">
+          <span id="modal-day-label" class="modal-card__day">Dia 01 · Desembre</span>
+          <span id="modal-category" class="modal-card__category">Val</span>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Tancar finestra">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-card__body">
+        <div id="modal-medallion" class="modal-medallion" aria-hidden="true"></div>
+
+        <blockquote id="modal-quote" class="modal-quote"></blockquote>
+
+        <div class="ticket">
+          <span id="modal-tag" class="ticket__tag"></span>
+          <h2 id="modal-title" class="ticket__title"></h2>
+          <hr class="ticket__divider">
+          <p id="modal-plan" class="ticket__text"></p>
+          <p id="modal-note" class="ticket__note" hidden></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="modal-redeem-btn" class="btn btn--primary"></button>
+          <button type="button" id="modal-copy-btn" class="btn btn--ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="modal-copy-label">Copiar pla</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="modal-nav" aria-label="Navegació entre dies">
+        <button type="button" id="modal-prev-btn" class="modal-nav__btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span id="modal-prev-label">Anterior</span>
+        </button>
+
+        <span id="modal-nav-counter" class="modal-nav__counter">1 / 24</span>
+
+        <button type="button" id="modal-next-btn" class="modal-nav__btn">
+          <span id="modal-next-label">Següent</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 6 6 6-6 6"/>
+          </svg>
+        </button>
+      </nav>
+    </article>
+  </div>
+
+  <!-- Collected Vouchers & Plans Modal -->
+  <div
+    id="wallet-modal-backdrop"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wallet-modal-title"
+    aria-hidden="true"
+  >
+    <article class="modal-card modal-card--wallet">
+      <div class="modal-card__top">
+        <div class="wallet-header">
+          <h2 id="wallet-modal-title" class="wallet-header__title">Els meus plans i vals</h2>
+          <p id="wallet-modal-sub" class="wallet-header__sub">
+            Totes les sorpreses que ja has descobert aquest desembre.
+          </p>
+        </div>
+        <button type="button" id="wallet-close-btn" class="modal-close" aria-label="Tancar llista de vals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="wallet-list" class="wallet-list"></div>
+    </article>
+  </div>
+
+  <!-- Friendly floating toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
