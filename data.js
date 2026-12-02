@@ -92,13 +92,6 @@ const ADVENT_DAYS = [
     quote: 'Anem a recuperar els 11 mesos en aquests 25 dies.',
     title: 'Comodí de la sinceritat 😉',
     plan: 'Val per fer-me una pregunta sense filtres — la que vulguis, per atrevida o indiscreta que sigui — i prometo respondre’t la veritat. Això sí… després jo te’n podré tornar una altra.',
-    link: {
-      url: 'https://www.youtube.com/watch?v=_TmVE-ZCieY&list=RDcSnNtx5eu00&index=4',
-      label: 'Escoltar la cançó',
-      heading: '🎁 Un petit regal per acabar',
-      atBottom: true,
-      sub: 'youtube.com',
-    },
     extra: {
       label: '👀 Per començar jo',
       text: 'Digue’m la primera cosa que vas pensar quan em vas conèixer, sense suavitzar-ho 😉',
