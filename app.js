@@ -50,13 +50,15 @@
     }
   }
 
+  const TOTAL_DAYS = ADVENT_DAYS.length;
+
   /* Application State */
   const state = {
     openedDays: new Set(
-      readJSON(STORAGE_KEYS.opened, []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
+      readJSON(STORAGE_KEYS.opened, []).filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS)
     ),
     redeemedDays: new Set(
-      readJSON(STORAGE_KEYS.redeemed, []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 24)
+      readJSON(STORAGE_KEYS.redeemed, []).filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_DAYS)
     ),
     previewMode: Boolean(readJSON(STORAGE_KEYS.preview, false)),
     snowEnabled: readJSON(STORAGE_KEYS.snow, true) !== false,
@@ -93,6 +95,7 @@
     dayScroll: document.querySelector('#day-modal-card .postcard__scroll'),
     dayCloseBtn: document.getElementById('modal-close-btn'),
     modalDayLabel: document.getElementById('modal-day-label'),
+    modalMorning: document.getElementById('modal-morning'),
     modalGreeting: document.getElementById('modal-greeting'),
     modalPostmark: document.getElementById('modal-postmark'),
     modalStampNum: document.getElementById('modal-stamp-num'),
@@ -144,8 +147,8 @@
     const month = now.getMonth(); // 0 = Jan, 11 = Dec
     const dayOfMonth = now.getDate();
     const isDecember = month === 11;
-    const unlockedMax = isDecember ? Math.min(dayOfMonth, 24) : 0;
-    const todayDay = isDecember && dayOfMonth <= 24 ? dayOfMonth : null;
+    const unlockedMax = isDecember ? Math.min(dayOfMonth, TOTAL_DAYS) : 0;
+    const todayDay = isDecember && dayOfMonth <= TOTAL_DAYS ? dayOfMonth : null;
 
     return { now, year, month, dayOfMonth, isDecember, unlockedMax, todayDay };
   }
@@ -200,7 +203,7 @@
   /* Header & Progress Rendering */
   function updateStatusUI() {
     const info = getCalendarDateInfo();
-    dom.eyebrow.textContent = `1 — 24 de desembre · ${info.year}`;
+    dom.eyebrow.textContent = `1 — ${TOTAL_DAYS} de desembre · ${info.year}`;
 
     if (info.isDecember) {
       dom.statusDateText.textContent = `${info.dayOfMonth} de desembre`;
@@ -238,6 +241,7 @@
   function createDoorElement(entry, index, dateInfo) {
     const slot = document.createElement('div');
     slot.className = 'door-slot';
+    if (entry.starFinale) slot.classList.add('door-slot--star');
     slot.style.setProperty('--index', String(index));
 
     const btn = document.createElement('button');
@@ -247,24 +251,50 @@
     btn.className = `door door--${entry.finish}`;
     if (entry.featured) btn.classList.add('door--featured');
     if (entry.finale) btn.classList.add('door--finale');
+    if (entry.starFinale) btn.classList.add('door--star');
 
-    btn.innerHTML = `
-      <span class="door__cavity" aria-hidden="true">
-        <span class="door__cavity-day">${padTwo(entry.day)}</span>
-        <span class="door__cavity-icon">${ICONS[entry.icon] || ICONS.star}</span>
-        <span class="door__cavity-label">${entry.shortLabel}</span>
-        <span class="door__cavity-status"></span>
-      </span>
-      <span class="door__flap" aria-hidden="true">
-        <span class="door__front">
-          <span class="door__frame"></span>
-          <span class="door__ornament">${getDoorOrnament(entry)}</span>
-          <span class="door__number">${entry.day}</span>
-          <span class="door__hint"></span>
+    if (entry.starFinale) {
+      btn.innerHTML = `
+        <span class="door__cavity door__cavity--star" aria-hidden="true">
+          <span class="door__cavity-day">${padTwo(entry.day)}</span>
+          <img class="door-star__art door-star__art--sm" src="assets/xmas-star.webp" alt="" decoding="async">
+          <span class="door-star__copy">
+            <span class="door__cavity-label door__cavity-label--star">${entry.shortLabel}</span>
+            <span class="door__cavity-status"></span>
+          </span>
         </span>
-        <span class="door__back"></span>
-      </span>
-    `;
+        <span class="door__flap" aria-hidden="true">
+          <span class="door__front door__front--star">
+            <span class="door__frame"></span>
+            <img class="door-star__art" src="assets/xmas-star.webp" alt="" decoding="async">
+            <span class="door-star__meta">
+              <span class="door-star__kicker">Dia de Nadal</span>
+              <span class="door__number door__number--star">${entry.day}</span>
+              <span class="door__hint door__hint--star"></span>
+            </span>
+          </span>
+          <span class="door__back"></span>
+        </span>
+      `;
+    } else {
+      btn.innerHTML = `
+        <span class="door__cavity" aria-hidden="true">
+          <span class="door__cavity-day">${padTwo(entry.day)}</span>
+          <span class="door__cavity-icon">${ICONS[entry.icon] || ICONS.star}</span>
+          <span class="door__cavity-label">${entry.shortLabel}</span>
+          <span class="door__cavity-status"></span>
+        </span>
+        <span class="door__flap" aria-hidden="true">
+          <span class="door__front">
+            <span class="door__frame"></span>
+            <span class="door__ornament">${getDoorOrnament(entry)}</span>
+            <span class="door__number">${entry.day}</span>
+            <span class="door__hint"></span>
+          </span>
+          <span class="door__back"></span>
+        </span>
+      `;
+    }
 
     applyDoorVisualState(btn, entry, dateInfo);
     btn.addEventListener('click', () => handleDoorClick(btn, entry));
@@ -374,7 +404,7 @@
       confetti.burst(
         rect.left + rect.width / 2,
         rect.top + rect.height * 0.45,
-        entry.featured || entry.finale ? 44 : 28
+        entry.starFinale ? 72 : entry.featured || entry.finale ? 44 : 28
       );
 
       if (prefersReducedMotion()) {
@@ -427,6 +457,7 @@
     if (isSpecial) dom.dayCard.classList.add('postcard--featured');
     if (isForestFeatured) dom.dayCard.classList.add('postcard--forest-featured');
     if (isMinimal) dom.dayCard.classList.add('postcard--minimal');
+    if (entry.starFinale) dom.dayCard.classList.add('postcard--star');
 
     // Subtle organic handmade angle per card & taped slip
     const tilt = typeof entry.tilt === 'number' ? entry.tilt : 0;
@@ -434,6 +465,7 @@
     dom.modalNoteSlip.style.setProperty('--slip-tilt', `${(-tilt * 0.85).toFixed(2)}deg`);
 
     dom.modalDayLabel.textContent = `${entry.day} de desembre`;
+    dom.modalMorning.hidden = isMinimal;
     dom.modalGreeting.textContent = entry.greeting || '';
     dom.modalGreeting.hidden = !entry.greeting;
     dom.modalPostmark.textContent = entry.postmark || 'BARCELONA';
@@ -531,7 +563,7 @@
 
   function updateModalNav(dayNumber, dateInfo) {
     const prevDay = dayNumber > 1 ? dayNumber - 1 : null;
-    const nextDay = dayNumber < 24 ? dayNumber + 1 : null;
+    const nextDay = dayNumber < TOTAL_DAYS ? dayNumber + 1 : null;
     const canPrev = prevDay !== null && isDayUnlocked(prevDay, dateInfo);
     const canNext = nextDay !== null && isDayUnlocked(nextDay, dateInfo);
 
@@ -539,7 +571,7 @@
     dom.modalNextBtn.disabled = !canNext;
     dom.modalPrevLabel.textContent = prevDay ? `Dia ${prevDay}` : 'Inici';
     dom.modalNextLabel.textContent = nextDay ? `Dia ${nextDay}` : 'Final';
-    dom.modalNavCounter.textContent = `${padTwo(dayNumber)} de 24`;
+    dom.modalNavCounter.textContent = `${padTwo(dayNumber)} de ${TOTAL_DAYS}`;
   }
 
   function closeDayModal({ restoreFocus = true } = {}) {
@@ -716,7 +748,7 @@
 
     showToast(
       state.previewMode
-        ? 'Mode vista prèvia actiu: tots els 24 dies desbloquejats ✨'
+        ? `Mode vista prèvia actiu: tots els ${TOTAL_DAYS} dies desbloquejats ✨`
         : 'Mode data real activat: els dies s’obren al seu ritme.'
     );
   }
@@ -998,7 +1030,7 @@
     });
 
     dom.modalNextBtn.addEventListener('click', () => {
-      if (state.activeDay && state.activeDay < 24 && isDayUnlocked(state.activeDay + 1)) {
+      if (state.activeDay && state.activeDay < TOTAL_DAYS && isDayUnlocked(state.activeDay + 1)) {
         openDayModal(state.activeDay + 1);
       }
     });
@@ -1024,7 +1056,7 @@
           openDayModal(state.activeDay - 1);
         } else if (
           e.key === 'ArrowRight' &&
-          state.activeDay < 24 &&
+          state.activeDay < TOTAL_DAYS &&
           isDayUnlocked(state.activeDay + 1)
         ) {
           e.preventDefault();

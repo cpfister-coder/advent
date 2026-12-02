@@ -906,6 +906,124 @@ input:focus-visible {
   88% { transform: translateX(-1px) rotate(0deg); }
 }
 
+/* ==========================================================================
+   Day 25 Centered Heirloom Golden Christmas Star Finale Door
+   ========================================================================== */
+
+.door-slot--star {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(336px, 86vw);
+  aspect-ratio: 2.05 / 1;
+  margin-top: clamp(8px, 1.4vw, 14px);
+}
+
+.door--star .door__front--star {
+  flex-direction: row;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 22px);
+  padding: 14px 24px;
+  background-color: #fbf5e6;
+  background-image:
+    radial-gradient(circle at 30% 48%, rgba(242, 206, 122, 0.32), transparent 56%),
+    radial-gradient(circle at 75% 25%, #fffef9, #f7eedb 65%, #ebdcbe 100%);
+  color: var(--gold-500);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(200, 162, 82, 0.72),
+    0 12px 30px -10px rgba(15, 33, 25, 0.24);
+}
+
+.door--star .door__frame {
+  inset: 7px;
+  border-radius: calc(var(--radius-md) - 5px);
+  border-color: var(--gold-400);
+  opacity: 0.72;
+}
+
+.door--star .door__frame::after {
+  inset: 3px;
+  border-radius: calc(var(--radius-md) - 7px);
+  border-color: rgba(166, 56, 41, 0.34);
+  opacity: 1;
+}
+
+.door-star__art {
+  width: clamp(86px, 16vw, 114px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 10px rgba(200, 162, 82, 0.36));
+  transition: transform 0.45s var(--ease-out-expo), filter 0.35s ease;
+}
+
+.door--star.is-unlocked:not(.is-opened):hover .door-star__art {
+  transform: scale(1.07) rotate(-4deg);
+  filter: drop-shadow(0 5px 16px rgba(200, 162, 82, 0.56));
+}
+
+.door-star__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+}
+
+.door-star__kicker {
+  font-family: var(--font-hand);
+  font-size: clamp(1.18rem, 2.5vw, 1.38rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--cranberry-600);
+}
+
+.door__number--star {
+  font-size: clamp(2.5rem, 4.8vw, 3.35rem);
+  color: var(--forest-900);
+  line-height: 0.94;
+}
+
+.door__hint--star {
+  position: static;
+  transform: none;
+  margin-top: 4px;
+  color: var(--gold-600);
+  opacity: 0.88;
+}
+
+.door__cavity--star {
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 22px;
+  background: radial-gradient(circle at 35% 45%, #fffcf4, #f2e4ca 85%);
+  box-shadow:
+    inset 0 2px 12px rgba(15, 33, 25, 0.12),
+    inset 0 0 0 1.5px rgba(200, 162, 82, 0.65);
+}
+
+.door-star__art--sm {
+  width: clamp(68px, 13vw, 88px);
+}
+
+.door-star__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+}
+
+.door__cavity-label--star {
+  font-family: var(--font-hand);
+  font-size: clamp(1.5rem, 3.2vw, 1.82rem);
+  font-weight: 600;
+  color: var(--cranberry-600);
+  line-height: 1.05;
+  padding: 0 6px 2px 0;
+  overflow: visible;
+  display: block;
+}
+
 /* Subtle Legend beneath grid */
 .calendar-legend {
   margin: 22px auto 0;
@@ -1126,6 +1244,13 @@ input:focus-visible {
   min-width: 0;
 }
 
+.postcard__date-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+}
+
 .postcard__date {
   display: inline-block;
   font-family: var(--font-display);
@@ -1136,6 +1261,18 @@ input:focus-visible {
   color: var(--ink-sepia);
   border-bottom: 1px solid rgba(159, 122, 47, 0.35);
   padding-bottom: 2px;
+}
+
+.postcard__morning {
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--gold-600);
+  line-height: 1;
+}
+
+.postcard__morning[hidden] {
+  display: none;
 }
 
 .postcard__greeting {
@@ -1286,6 +1423,31 @@ input:focus-visible {
 
 .postcard__art--tall {
   max-height: 150px;
+}
+
+.postcard__art--star {
+  max-height: 186px;
+  filter: drop-shadow(0 4px 16px rgba(200, 162, 82, 0.42));
+  animation: starGlow 4.5s ease-in-out infinite;
+}
+
+@keyframes starGlow {
+  0%, 100% {
+    filter: drop-shadow(0 4px 14px rgba(200, 162, 82, 0.35));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 6px 22px rgba(218, 178, 86, 0.62));
+    transform: scale(1.025);
+  }
+}
+
+.postcard--star .note-slip__title {
+  font-family: var(--font-hand);
+  font-size: clamp(1.85rem, 4.5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--cranberry-600);
+  line-height: 1.05;
 }
 
 /* Warm Editorial Quote */
@@ -2191,6 +2353,20 @@ input:focus-visible {
     aspect-ratio: 4 / 4.9;
   }
 
+  .door-slot.door-slot--star {
+    aspect-ratio: 2.05 / 1;
+    width: min(320px, 92%);
+  }
+
+  .door--star .door__hint--star {
+    position: static;
+    transform: none;
+  }
+
+  .postcard__art--star {
+    max-height: 146px;
+  }
+
   .door__frame {
     inset: 6px;
   }
@@ -2346,7 +2522,8 @@ input:focus-visible {
     animation: none;
   }
 
-  .bulb {
+  .bulb,
+  .postcard__art--star {
     animation: none;
   }
 

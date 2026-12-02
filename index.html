@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendari d’Advent · 24 Dies de Bons Plans</title>
+  <title>Calendari d’Advent · 25 Dies de Bons Plans</title>
   <meta
     name="description"
-    content="Un calendari d’Advent interactiu de l’1 al 24 de desembre ple de frases càlides en català, mini-plans, vals d’amistat i escapades d’hivern."
+    content="Un calendari d’Advent interactiu de l’1 al 25 de desembre ple de frases càlides en català, mini-plans, vals d’amistat i una estrella especial de Nadal."
   >
   <meta name="theme-color" content="#162e23">
 
   <!-- Open Graph for clean link previews on WhatsApp / iMessage -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Calendari d’Advent · 24 Dies de Bons Plans">
+  <meta property="og:title" content="Calendari d’Advent · 25 Dies de Bons Plans">
   <meta
     property="og:description"
-    content="Vint-i-quatre petites excuses per somriure, brindar i sumar bons plans aquest desembre."
+    content="Vint-i-cinc petites excuses per somriure, brindar i sumar bons plans aquest desembre."
   >
   <meta property="og:locale" content="ca_ES">
 
@@ -48,7 +48,7 @@
     <div class="preview-banner__inner">
       <span class="preview-banner__dot" aria-hidden="true"></span>
       <span class="preview-banner__text">
-        Mode vista prèvia actiu · Tots els 24 dies estan desbloquejats per provar-los
+        Mode vista prèvia actiu · Tots els 25 dies estan desbloquejats per provar-los
       </span>
       <button type="button" id="preview-banner-exit" class="preview-banner__exit">
         Sortir
@@ -88,14 +88,14 @@
         >
       </div>
 
-      <p class="hero__eyebrow" id="hero-eyebrow">1 — 24 de desembre</p>
+      <p class="hero__eyebrow" id="hero-eyebrow">1 — 25 de desembre</p>
 
       <h1 class="hero__title">
         Calendari <em>d’Advent</em>
       </h1>
 
       <p class="hero__subtitle">
-        Vint-i-quatre sobres amb petites excuses per somriure, brindar i sumar bons plans aquest Nadal.
+        Vint-i-cinc sobres amb petites excuses per somriure, brindar i sumar bons plans aquest Nadal.
       </p>
 
       <div class="status-bar" aria-label="Estat del calendari">
@@ -114,7 +114,7 @@
             <span class="progress-fill" id="progress-fill"></span>
           </span>
           <span>
-            <strong class="status-bar__count" id="opened-count">0</strong> / 24 oberts
+            <strong class="status-bar__count" id="opened-count">0</strong> / 25 oberts
           </span>
         </span>
 
@@ -154,7 +154,7 @@
       </p>
 
       <div class="site-footer__controls">
-        <label class="toggle-control" for="preview-mode-toggle" title="Desbloqueja tots els 24 dies per provar el calendari">
+        <label class="toggle-control" for="preview-mode-toggle" title="Desbloqueja tots els 25 dies per provar el calendari">
           <input type="checkbox" id="preview-mode-toggle">
           <span class="toggle-track" aria-hidden="true">
             <span class="toggle-thumb"></span>
@@ -201,7 +201,10 @@
           <!-- Postcard top: handwritten opening + vintage serrated Christmas postage stamp -->
           <header class="postcard__head">
             <div class="postcard__head-left">
-              <span id="modal-day-label" class="postcard__date">1 de desembre</span>
+              <div class="postcard__date-row">
+                <span id="modal-day-label" class="postcard__date">1 de desembre</span>
+                <span id="modal-morning" class="postcard__morning">· Bon diaaa! ☀️</span>
+              </div>
               <p id="modal-greeting" class="postcard__greeting"></p>
             </div>
 
@@ -325,7 +328,7 @@
               <span id="modal-prev-label">Anterior</span>
             </button>
 
-            <span id="modal-nav-counter" class="postcard__nav-counter">01 de 24</span>
+            <span id="modal-nav-counter" class="postcard__nav-counter">01 de 25</span>
 
             <button type="button" id="modal-next-btn" class="postcard__nav-btn">
               <span id="modal-next-label">Següent</span>
