@@ -1649,6 +1649,63 @@ input:focus-visible {
   transform: rotate(-1deg);
 }
 
+/* Polaroid-framed embedded YouTube video player inside the postcard slip */
+.song-player {
+  margin-top: 12px;
+  padding: 6px 6px 8px;
+  background: #fffdf8;
+  border: 1px solid rgba(159, 122, 47, 0.36);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(32, 22, 12, 0.12);
+}
+
+.song-player[hidden] {
+  display: none;
+}
+
+.postcard--minimal .song-player {
+  margin-top: 4px;
+}
+
+.song-player__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--forest-950);
+}
+
+.song-player__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.song-player__fallback {
+  margin-top: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-sepia);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 0.18s ease;
+}
+
+.song-player__fallback:hover {
+  color: var(--cranberry-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .song-link {
   display: inline-flex;
   align-items: center;

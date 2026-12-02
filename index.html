@@ -259,7 +259,33 @@
             <h2 id="modal-title" class="note-slip__title"></h2>
             <p id="modal-plan" class="note-slip__plan"></p>
 
-            <!-- Handcrafted song play link (used on Day 3 BON DIA) -->
+            <!-- Embedded YouTube video player for song days (Days 2, 3, and 21) -->
+            <div id="modal-video-wrap" class="song-player" hidden>
+              <div class="song-player__frame">
+                <iframe
+                  id="modal-video-iframe"
+                  class="song-player__iframe"
+                  src=""
+                  title="Reproductor de YouTube"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <a
+                id="modal-video-external"
+                class="song-player__fallback"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span id="modal-video-label">Obrir a YouTube</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <!-- Handcrafted song play link fallback for non-YouTube links -->
             <a
               id="modal-song-link"
               class="song-link"

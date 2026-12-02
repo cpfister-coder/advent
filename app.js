@@ -109,6 +109,10 @@
     modalTag: document.getElementById('modal-tag'),
     modalTitle: document.getElementById('modal-title'),
     modalPlan: document.getElementById('modal-plan'),
+    modalVideoWrap: document.getElementById('modal-video-wrap'),
+    modalVideoIframe: document.getElementById('modal-video-iframe'),
+    modalVideoExternal: document.getElementById('modal-video-external'),
+    modalVideoLabel: document.getElementById('modal-video-label'),
     modalSongLink: document.getElementById('modal-song-link'),
     modalSongLabel: document.getElementById('modal-song-label'),
     modalSongSub: document.getElementById('modal-song-sub'),
@@ -491,13 +495,28 @@
     dom.modalPlan.textContent = entry.plan || '';
     dom.modalPlan.hidden = !entry.plan;
 
-    // Handcrafted song / external link button (Day 3 BON DIA)
-    if (entry.link) {
+    // Embedded YouTube player (with subtle YouTube link fallback) or plain link button
+    const videoId = entry.link ? extractYouTubeId(entry.link.url) : null;
+    if (entry.link && videoId) {
+      const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0`;
+      if (dom.modalVideoIframe.dataset.videoId !== videoId) {
+        dom.modalVideoIframe.src = embedUrl;
+        dom.modalVideoIframe.dataset.videoId = videoId;
+      }
+      dom.modalVideoIframe.title = `${entry.link.label} — YouTube`;
+      dom.modalVideoExternal.href = entry.link.url;
+      dom.modalVideoLabel.textContent = `▶ ${entry.link.label} · Obrir a YouTube`;
+      dom.modalVideoWrap.hidden = false;
+      dom.modalSongLink.href = '#';
+      dom.modalSongLink.hidden = true;
+    } else if (entry.link) {
+      stopEmbeddedVideo();
       dom.modalSongLink.href = entry.link.url;
       dom.modalSongLabel.textContent = entry.link.label;
       dom.modalSongSub.textContent = entry.link.sub || '';
       dom.modalSongLink.hidden = false;
     } else {
+      stopEmbeddedVideo();
       dom.modalSongLink.href = '#';
       dom.modalSongLink.hidden = true;
     }
@@ -574,8 +593,40 @@
     dom.modalNavCounter.textContent = `${padTwo(dayNumber)} de ${TOTAL_DAYS}`;
   }
 
+  function extractYouTubeId(rawUrl) {
+    if (!rawUrl) return null;
+    try {
+      const url = new URL(rawUrl);
+      const host = url.hostname.replace(/^www\./, '');
+      if (host === 'youtu.be') {
+        const id = url.pathname.slice(1).split('/')[0];
+        return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+      }
+      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
+        const v = url.searchParams.get('v');
+        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        const parts = url.pathname.split('/').filter(Boolean);
+        if ((parts[0] === 'embed' || parts[0] === 'shorts') && /^[A-Za-z0-9_-]{11}$/.test(parts[1] || '')) {
+          return parts[1];
+        }
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+
+  function stopEmbeddedVideo() {
+    if (dom.modalVideoIframe.dataset.videoId) {
+      dom.modalVideoIframe.src = '';
+      delete dom.modalVideoIframe.dataset.videoId;
+    }
+    dom.modalVideoWrap.hidden = true;
+  }
+
   function closeDayModal({ restoreFocus = true } = {}) {
     if (!dom.dayBackdrop.classList.contains('is-visible')) return;
+    stopEmbeddedVideo();
     dom.dayBackdrop.classList.remove('is-visible');
     dom.dayBackdrop.setAttribute('aria-hidden', 'true');
     state.activeDay = null;
